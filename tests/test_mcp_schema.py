@@ -32,7 +32,7 @@ def all_tools():
 
 def test_tool_count(all_tools):
     """Verify we have the expected number of tools."""
-    assert len(all_tools) == 55, f"Expected 55 tools, got {len(all_tools)}"
+    assert len(all_tools) == 56, f"Expected 56 tools, got {len(all_tools)}"
 
 
 def test_no_duplicate_names(all_tools):
@@ -106,7 +106,7 @@ def test_gmail_tools(all_tools):
 
 def test_drive_tools(all_tools):
     drive = [t for t in all_tools if 'drive' in t.name]
-    assert len(drive) == 8, f"Expected 8 drive tools, got {len(drive)}"
+    assert len(drive) == 9, f"Expected 9 drive tools, got {len(drive)}"
 
 
 def test_docs_tools(all_tools):

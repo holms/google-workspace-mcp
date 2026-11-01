@@ -127,10 +127,10 @@ def test_mcp_server_name(mcp):
 
 # ─── Tool Listing via MCP ──────────────────────────────────────
 
-def test_mcp_lists_55_tools(mcp):
-    """Server exposes exactly 55 tools over MCP protocol."""
+def test_mcp_lists_56_tools(mcp):
+    """Server exposes exactly 56 tools over MCP protocol."""
     tools = mcp.list_tools()
-    assert len(tools) == 55
+    assert len(tools) == 56
 
 
 def test_mcp_tool_names_match(mcp):
@@ -145,7 +145,7 @@ def test_mcp_tool_names_match(mcp):
         "send_gmail", "reply_to_gmail", "create_gmail_draft",
         "mark_gmail_read", "mark_gmail_unread", "delete_gmail_message",
         "list_gmail_attachments", "download_gmail_attachments",
-        "search_drive_files", "read_drive_file", "create_drive_folder",
+        "search_drive_files", "read_drive_file", "download_drive_file", "create_drive_folder",
         "share_drive_file", "upload_drive_file", "delete_drive_file",
         "rename_drive_file", "move_drive_file",
         "read_google_doc", "create_google_doc", "append_to_google_doc",

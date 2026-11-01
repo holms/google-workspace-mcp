@@ -40,6 +40,32 @@ def register(mcp: FastMCP):
             return {"id": meta.get('id'), "name": meta.get('name'), "mimeType": mime, "content": content.decode('utf-8', errors='replace')}
 
     @mcp.tool()
+    def download_drive_file(file_id: str, save_dir: str = "", save_name: str = "") -> Dict[str, Any]:
+        """Download a Drive file to a local path. Saves to `save_dir` (default ~/Downloads) under the file's Drive name unless `save_name` is given. For Google Docs/Sheets/Slides, exports to a suitable office format."""
+        import os
+        service = build('drive', 'v3', credentials=get_creds())
+        meta = service.files().get(fileId=file_id, fields='id, name, mimeType').execute()
+        mime = meta.get('mimeType', '')
+        export_map = {
+            'application/vnd.google-apps.document': ('application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.docx'),
+            'application/vnd.google-apps.spreadsheet': ('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.xlsx'),
+            'application/vnd.google-apps.presentation': ('application/vnd.openxmlformats-officedocument.presentationml.presentation', '.pptx'),
+        }
+        dest_dir = os.path.expanduser(save_dir) if save_dir else os.path.expanduser('~/Downloads')
+        os.makedirs(dest_dir, exist_ok=True)
+        name = save_name or meta.get('name')
+        if mime in export_map:
+            content = service.files().export(fileId=file_id, mimeType=export_map[mime][0]).execute()
+            if not name.lower().endswith(export_map[mime][1]):
+                name += export_map[mime][1]
+        else:
+            content = service.files().get_media(fileId=file_id).execute()
+        path = os.path.join(dest_dir, name)
+        with open(path, 'wb') as fh:
+            fh.write(content)
+        return {"id": meta.get('id'), "name": meta.get('name'), "mimeType": mime, "path": path, "size": len(content)}
+
+    @mcp.tool()
     def create_drive_folder(name: str, parent_folder_id: str = None) -> Dict[str, Any]:
         """Create a new folder in Google Drive."""
         service = build('drive', 'v3', credentials=get_creds())

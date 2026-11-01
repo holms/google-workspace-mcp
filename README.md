@@ -1,6 +1,6 @@
 # Google Workspace MCP
 
-A [Model Context Protocol](https://modelcontextprotocol.io) server that exposes **55 tools across 9 Google Workspace services** — Calendar, Gmail, Drive, Docs, Sheets, Slides, Tasks, Forms, and Keep.
+A [Model Context Protocol](https://modelcontextprotocol.io) server that exposes **56 tools across 9 Google Workspace services** — Calendar, Gmail, Drive, Docs, Sheets, Slides, Tasks, Forms, and Keep.
 
 Authentication uses a **service account with domain-wide delegation**, impersonating a Workspace user. No interactive OAuth flow is needed at runtime — ideal for headless agents and automation.
 
@@ -10,7 +10,7 @@ Authentication uses a **service account with domain-wide delegation**, impersona
 |---|---|---|
 | **Calendar** (7) | `list_calendars`, `list_calendar_events`, `create_calendar_event`, `update_calendar_event`, `delete_calendar_event`, `search_calendar_events`, `get_free_busy` | Create/update events, free/busy lookup |
 | **Gmail** (11) | `list_gmail_labels`, `search_gmail`, `read_gmail_message`, `list_gmail_attachments`, `download_gmail_attachments`, `send_gmail`, `reply_to_gmail`, `create_gmail_draft`, `mark_gmail_read`, `mark_gmail_unread`, `delete_gmail_message` | Full mail workflow incl. attachments & "Send mail as" aliases |
-| **Drive** (8) | `search_drive_files`, `read_drive_file`, `create_drive_folder`, `share_drive_file`, `upload_drive_file`, `delete_drive_file`, `rename_drive_file`, `move_drive_file` | Upload text via `content` or binary via `local_path` |
+| **Drive** (9) | `search_drive_files`, `read_drive_file`, `download_drive_file`, `create_drive_folder`, `share_drive_file`, `upload_drive_file`, `delete_drive_file`, `rename_drive_file`, `move_drive_file` | Upload text via `content` or binary via `local_path`; download files to disk via `download_drive_file` |
 | **Docs** (5) | `read_google_doc`, `create_google_doc`, `append_to_google_doc`, `replace_text_in_google_doc`, `delete_google_doc` | |
 | **Sheets** (6) | `read_google_sheet`, `write_google_sheet`, `append_to_google_sheet`, `create_google_sheet`, `clear_google_sheet`, `add_sheet_tab` | |
 | **Slides** (5) | `read_google_slides`, `create_google_slides`, `add_slide_with_text`, `delete_slide`, `update_slide_text` | |
