@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "google-workspace-headless-mcp"
+version = "1.0.0"
+description = "Headless Google Workspace MCP server — 56 tools across Calendar, Gmail, Drive, Docs, Sheets, Slides, Tasks, Forms and Keep, using service account auth with domain-wide delegation. No interactive OAuth."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Roman Gorodeckij", email = "holms@holms.lt" }]
+keywords = ["mcp", "google-workspace", "service-account", "headless", "automation", "gmail", "calendar", "drive"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications :: Email",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "fastmcp>=4.0.0",
+    "google-api-python-client>=2.100.0",
+    "google-auth>=2.20.0",
+    "google-auth-httplib2>=0.2.0",
+    "google-auth-oauthlib>=1.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/holms/google-workspace-mcp"
+Repository = "https://github.com/holms/google-workspace-mcp"
+Issues = "https://github.com/holms/google-workspace-mcp/issues"
+
+[project.scripts]
+google-workspace-headless-mcp = "mcp_server.main:main"
+google-workspace-headless-mcp-verify = "mcp_server.verify:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp_server"]

@@ -1,27 +1,9 @@
 #!/usr/bin/env python3
-"""
-FastMCP Google Workspace Server for Devin.
-Entry point — imports and registers all tool modules.
-Uses Service Account authentication with domain-wide delegation
-(impersonated user set via WORKSPACE_USER_EMAIL).
-"""
+"""Backwards-compatible entry point — the real implementation lives in
+mcp_server.main. New installs should use the console script or
+`uvx google-workspace-headless-mcp` instead."""
 
-from fastmcp import FastMCP
-from mcp_server import calendar, gmail, drive, docs, sheets, slides, tasks, forms, keep
-
-mcp = FastMCP("Google Workspace")
-
-# Register all tool modules
-calendar.register(mcp)
-gmail.register(mcp)
-drive.register(mcp)
-docs.register(mcp)
-sheets.register(mcp)
-slides.register(mcp)
-tasks.register(mcp)
-forms.register(mcp)
-keep.register(mcp)
-
+from mcp_server.main import main
 
 if __name__ == "__main__":
-    mcp.run()
+    main()

@@ -15,3 +15,8 @@ venv/
 
 # OS
 .DS_Store
+
+# Packaging
+dist/
+*.egg-info/
+build/

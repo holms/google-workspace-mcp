@@ -1,8 +1,10 @@
-# Google Workspace MCP
+# Google Workspace MCP — headless, service-account auth
+
+<!-- mcp-name: io.github.holms/google-workspace-headless-mcp -->
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that exposes **56 tools across 9 Google Workspace services** — Calendar, Gmail, Drive, Docs, Sheets, Slides, Tasks, Forms, and Keep.
 
-Authentication uses a **service account with domain-wide delegation**, impersonating a Workspace user. No interactive OAuth flow is needed at runtime — ideal for headless agents and automation.
+Unlike most Google Workspace MCP servers, this one needs **no interactive OAuth flow, ever**. Authentication is a **service account with domain-wide delegation** impersonating a Workspace user — the auth model designed for headless agents, CI pipelines and unattended automation. Set it up once, run it anywhere.
 
 ## Tool inventory
 
@@ -48,6 +50,18 @@ This server impersonates a real Workspace user through a service account:
 
 ### 2. Install
 
+No clone needed — the package is on PyPI as `google-workspace-headless-mcp`:
+
+```bash
+# run directly with uvx (recommended for MCP servers)
+uvx google-workspace-headless-mcp
+
+# or install persistently with pipx / pip
+pipx install google-workspace-headless-mcp
+```
+
+For development, clone this repo instead:
+
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
@@ -65,8 +79,10 @@ Verify everything works:
 ```bash
 export GOOGLE_APPLICATION_CREDENTIALS=/path/to/service_account.json
 export WORKSPACE_USER_EMAIL=you@yourdomain.com
-.venv/bin/python verify_access.py
+uvx --from google-workspace-headless-mcp google-workspace-headless-mcp-verify
 ```
+
+(the same script is available as `verify_access.py` inside a development clone)
 
 ### 4. Wire up your MCP client
 
@@ -74,8 +90,8 @@ export WORKSPACE_USER_EMAIL=you@yourdomain.com
 {
   "mcpServers": {
     "google-workspace": {
-      "command": "/path/to/google-workspace-mcp/.venv/bin/python",
-      "args": ["/path/to/google-workspace-mcp/workspace_mcp_server.py"],
+      "command": "uvx",
+      "args": ["google-workspace-headless-mcp"],
       "env": {
         "GOOGLE_APPLICATION_CREDENTIALS": "/path/to/service_account.json",
         "WORKSPACE_USER_EMAIL": "you@yourdomain.com"
@@ -84,6 +100,8 @@ export WORKSPACE_USER_EMAIL=you@yourdomain.com
   }
 }
 ```
+
+If you installed with pipx or pip instead, use `"command": "google-workspace-headless-mcp"` with no args. In a development clone, point the command at `.venv/bin/python` with `workspace_mcp_server.py` as the argument.
 
 ## Testing tools without a client
 
