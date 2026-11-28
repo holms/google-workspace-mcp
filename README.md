@@ -1,5 +1,7 @@
 # Google Workspace MCP — headless, service-account auth
 
+[![google-workspace-mcp MCP server](https://glama.ai/mcp/servers/holms/google-workspace-mcp/badges/score.svg)](https://glama.ai/mcp/servers/holms/google-workspace-mcp)
+
 <!-- mcp-name: io.github.holms/google-workspace-headless-mcp -->
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that exposes **56 tools across 9 Google Workspace services** — Calendar, Gmail, Drive, Docs, Sheets, Slides, Tasks, Forms, and Keep.
